@@ -270,14 +270,14 @@ static AppStatus process_single_card(uint8_t card_val, int8_t val_array[], int* 
       return ERROR_IMPOSSIBLE_VALUE_REACHED;
     }
 
-    if (!c_assert(*current_count >= 0 && *current_count <= MAX_ACTIVE_CARDS + 1) == true)
+    if (!c_assert(*current_count >= 0 && *current_count < MAX_ACTIVE_CARDS) == true)
     {
       return ERROR_IMPOSSIBLE_VALUE_REACHED;
     }
 
     *current_count += delta_count;
 
-    if(*current_count == MAX_ACTIVE_CARDS + 1)
+    if(*current_count == MAX_ACTIVE_CARDS)
     {
       if (!c_assert(val_array[0] >= 0 && (val_array[0] < NUM_POSSIBLE_SCORES)) == true)
       {
