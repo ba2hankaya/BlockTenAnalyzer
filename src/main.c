@@ -246,14 +246,14 @@ static AppStatus score_array(int arr[], ScoreResult* out_result)
       return ERROR_IMPOSSIBLE_VALUE_REACHED;
     }
 
-    if (!c_assert(count >= 0 && count <= MAX_ACTIVE_CARDS + 1) == true)
+    if (!c_assert(count >= 0 && count < MAX_ACTIVE_CARDS) == true)
     {
       return ERROR_IMPOSSIBLE_VALUE_REACHED;
     }
 
     count += delta_count;
 
-    if(count == MAX_ACTIVE_CARDS + 1)
+    if(count == MAX_ACTIVE_CARDS)
     {
       if (!c_assert(val_array[0] >= 0 && (val_array[0] <= (NUM_POSSIBLE_SCORES))) == true)
       {
